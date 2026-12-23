@@ -27,3 +27,4 @@ El reporte queda en `target/karate-reports/karate-summary.html`.
 - `src/test/java/vitala/congelacion.feature`: los escenarios.
 - `src/test/java/vitala/mock-vitala.feature`: el servicio simulado.
 - `src/test/java/vitala/CongelacionTest.java`: levanta el mock y corre los escenarios.
+- `escenarios-documento.feature`: los 7 escenarios en Gherkin del documento (incluye el 8a y el 8b). No se ejecuta; es documentación.
