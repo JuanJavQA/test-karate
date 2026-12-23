@@ -19,6 +19,8 @@ mvn test
 ```
 
 Resultado esperado: `scenarios: 6 | passed: 6 | failed: 0` y `BUILD SUCCESS`.
+
+Maven muestra `Tests run: 1` porque cuenta la clase JUnit `CongelacionTest`, que es una sola. Esa clase corre los 6 escenarios de Karate, que aparecen en la línea `scenarios:`.
 El reporte queda en `target/karate-reports/karate-summary.html`.
 
 En IntelliJ: abrir esta carpeta como proyecto Maven y ejecutar la clase `CongelacionTest`.
