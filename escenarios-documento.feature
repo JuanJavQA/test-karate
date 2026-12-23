@@ -1,7 +1,7 @@
 # language: es
 Característica: Congelación de membresía
 
-  # Riesgo: CRÍTICO. Hallazgo B: el vencimiento se corrió el doble.
+  # Riesgo: CRÍTICO. Hallazgo B. Supuesto S5.
   Escenario: 1. La Lambda no procesa dos veces la misma congelación
     Dado un afiliado con membresía activa que vence el "2027-01-30"
     Y una congelación de 10 días que empieza el "2027-01-05"
@@ -9,7 +9,7 @@ Característica: Congelación de membresía
     Entonces la congelación se activa una sola vez
     Y el vencimiento queda en "2027-02-09"
 
-  # Riesgo: CRÍTICO. Hallazgo A: el sistema rechaza 60 días.
+  # Riesgo: CRÍTICO. Hallazgo A. Regla 2. Valores límite.
   Esquema del escenario: 2. Duración de una congelación en los límites de 7 y 60 días
     Dado un afiliado activo, sin pagos pendientes y sin días congelados en el año
     Cuando solicita una congelación de <dias> días que empieza mañana
@@ -22,7 +22,7 @@ Característica: Congelación de membresía
       | 60   | acepta    |
       | 61   | rechaza   |
 
-  # Riesgo: CRÍTICO. Tope de 90 días por año.
+  # Riesgo: CRÍTICO. Regla 2. Supuesto S3. Valores límite.
   Esquema del escenario: 3. Tope anual de 90 días
     Dado un afiliado activo, sin pagos pendientes y con 80 días congelados en el año
     Cuando solicita una congelación de <dias> días que empieza mañana
@@ -33,7 +33,7 @@ Característica: Congelación de membresía
       | 10   | acepta    |
       | 11   | rechaza   |
 
-  # Riesgo: CRÍTICO. Tres cuentas deben coincidir.
+  # Riesgo: CRÍTICO. Regla 5. Supuesto S4. Transición de estados.
   Escenario: 4. Terminar antes: días usados, vencimiento y cobro coinciden
     Dado un afiliado que vence el "2027-01-30"
     Y una congelación de 10 días activa desde el "2027-01-05"
@@ -42,7 +42,7 @@ Característica: Congelación de membresía
     Y el vencimiento queda en "2027-02-03"
     Y los cobros se reanudan y el próximo cae en el nuevo vencimiento
 
-  # Riesgo: CRÍTICO. Se congelaría a quien debe.
+  # Riesgo: CRÍTICO. Reglas 1 y 3. Supuesto S2. Tabla de decisión.
   Escenario: 5. Nace una deuda entre pedir y empezar
     Dado un afiliado activo sin pagos pendientes
     Y una congelación pedida el "2027-01-05" para empezar el "2027-01-25"
@@ -51,14 +51,14 @@ Característica: Congelación de membresía
     Entonces la congelación no se activa
     Y los cobros siguen su curso
 
-  # Riesgo: ALTO. Congelar sin respaldo médico.
+  # Riesgo: ALTO. Regla 6. Supuesto S6. Transición de estados.
   Escenario: 8a. El asesor no puede aprobar una congelación médica sin soporte
     Dada una solicitud médica pendiente en Salesforce sin documento adjunto
     Cuando el asesor intenta aprobarla
     Entonces la aprobación se rechaza
     Y la congelación no se crea
 
-  # Riesgo: ALTO.
+  # Riesgo: ALTO. Regla 6. Supuesto S6. Transición de estados.
   Escenario: 8b. Aprobación médica después de la fecha de inicio
     Dada una solicitud médica que debía empezar el "2027-01-10"
     Y un documento adjunto
